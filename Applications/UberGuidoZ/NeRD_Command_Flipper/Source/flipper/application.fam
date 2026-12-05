@@ -1,0 +1,26 @@
+App(
+    appid="nerd_eacs",
+    name="NeRD EACS",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="nerd_eacs_app",
+    stack_size=4 * 1024,
+    fap_category="Bluetooth",
+    fap_author="UberGuidoZ",
+    fap_version="0.1",
+    fap_description="Recovery-mode EACS tool. Drives SRP pair-setup + the "
+    "NeRDCommandEACS erase over an external BLE-L2CAP UART bridge. "
+    "Requires the 6-digit code shown on the target. "
+    "Ported from sophada/NeRDCommandEACS, great research!",
+    # All protocol/crypto is the portable core under ../core, compiled in here.
+    sources=[
+        "*.c",
+        "../core/nerd_crypto.c",
+        "../core/nerd_hex.c",
+        "../core/nerd_frame.c",
+        "../core/nerd_tlv8.c",
+        "../core/nerd_opack.c",
+        "../core/nerd_srp.c",
+        "../core/nerd_session.c",
+    ],
+    cincludes=["../core"],
+)
