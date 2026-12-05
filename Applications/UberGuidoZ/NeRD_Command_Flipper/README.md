@@ -17,17 +17,17 @@ Check out further documentation: [UART Protocol](https://github.com/UberGuidoZ/F
 The Flipper's built-in radio (STM32WB55, ST "light" BLE stack) does **not** do the BLE **central** role or **L2CAP CoC** that this protocol needs. Stock Flipper BLE only advertises as a peripheral. So the design puts the radio on an external BLE module and the brains on the Flipper:
 
 ```
-  ┌─────────────────────────┐        UART 115200         ┌────────────────────────┐
-  │        Flipper Zero      │  (NBP packet protocol)     │   BLE bridge module     │
-  │  NeRD EACS FAP           │ <────────────────────────> │  (ESP32 / NimBLE, etc.) │
-  │                          │                            │                         │
+  ┌─────────────────────────┐        UART 115200           ┌─────────────────────────┐
+  │        Flipper Zero      │  (NBP packet protocol)      │   BLE bridge module     │
+  │  NeRD EACS FAP           │ <────────────────────────>  │  (ESP32 / NimBLE, etc.) │
+  │                          │                             │                         │
   │  • UI (scan/PIN/result)  │  CMD_L2CAP_TX  ─────────▶  │  • scan recovery adv.   │
   │  • nerd-core:            │  EVT_L2CAP_RX  ◀─────────  │  • connect + L2CAP 0x82 │
-  │    SRP-6a / OPACK / TLV8 │                            │  • shuttle raw bytes    │
-  │    ChaCha20-Poly1305     │                            │                         │
-  │    Pair-Setup M1..M4     │                            │   (no crypto, no NeRD)  │
-  │    + EACS state machine  │                            │                         │
-  └─────────────────────────┘                            └────────────────────────┘
+  │    SRP-6a / OPACK / TLV8 │                             │  • shuttle raw bytes    │
+  │    ChaCha20-Poly1305     │                             │                         │
+  │    Pair-Setup M1..M4     │                             │   (no crypto, no NeRD)  │
+  │    + EACS state machine  │                             │                         │
+  └─────────────────────────┘                              └─────────────────────────┘
 ```
 
 All NeRD/crypto logic lives on the Flipper in portable C (`Source/core/`). The bridge is a transparent BLE-L2CAP↔UART relay - it does the radio and nothing else.
