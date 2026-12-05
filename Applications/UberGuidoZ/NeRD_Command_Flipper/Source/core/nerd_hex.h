@@ -1,4 +1,4 @@
-// nerd_hex.h — lowercase hex encode/decode (debug + test vectors).
+// nerd_hex.h - lowercase hex encode/decode (debug + test vectors).
 #ifndef NERD_HEX_H
 #define NERD_HEX_H
 

@@ -293,7 +293,7 @@ void nerd_session_run(const nerd_io_t* io, nerd_result_t* out) {
             finish(out, NERD_RESULT_FAILURE, 0, "M4 verify failed");
             goto cleanup;
         }
-        // Optional encrypted tag 5 — decrypt but don't require it.
+        // Optional encrypted tag 5 - decrypt but don't require it.
         if(tlv8_has(tlv, tlen, TLV_ENCRYPTED)) {
             uint8_t extra[256];
             int xn = tlv8_get(tlv, tlen, TLV_ENCRYPTED, extra, sizeof(extra));

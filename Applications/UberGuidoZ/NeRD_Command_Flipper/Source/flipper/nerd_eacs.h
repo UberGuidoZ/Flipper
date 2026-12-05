@@ -1,4 +1,4 @@
-// nerd_eacs.h — Flipper app state and shared declarations.
+// nerd_eacs.h - Flipper app state and shared declarations.
 #pragma once
 
 #include <furi.h>

@@ -1,10 +1,10 @@
-// nerd_bridge_proto.h — wire protocol between the Flipper app and the external
+// nerd_bridge_proto.h - wire protocol between the Flipper app and the external
 // BLE bridge module (ESP32 etc.) over a single UART.
 //
 // Shared by BOTH sides. The Flipper runs the brains (nerd-core); the bridge is
 // a transparent BLE-L2CAP <-> UART relay: it scans for recovery devices,
 // connects, opens L2CAP PSM 0x82, and shuttles raw channel bytes. All NeRD /
-// SRP / OPACK / crypto lives on the Flipper — the bridge never parses it.
+// SRP / OPACK / crypto lives on the Flipper - the bridge never parses it.
 //
 // Packet framing (length-prefixed, resync on magic, CRC8 for integrity):
 //

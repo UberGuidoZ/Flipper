@@ -1,4 +1,4 @@
-// nerd_srp.h — SRP-6a client (RFC 5054 3072-bit group, g=5, H=SHA-512,
+// nerd_srp.h - SRP-6a client (RFC 5054 3072-bit group, g=5, H=SHA-512,
 // identity="Pair-Setup"). Faithful port of SrpClient.java / SRP.swift, backed
 // by mbedTLS bignum instead of the hand-rolled BigUInt.
 #ifndef NERD_SRP_H
@@ -15,7 +15,7 @@ typedef struct {
     size_t A_len;
     uint8_t M1[SRP_HASH_LEN];     // client proof
     uint8_t M2[SRP_HASH_LEN];     // expected server proof (verify against M4)
-    uint8_t S_hash[SRP_HASH_LEN]; // SHA-512(S) — the pairing secret
+    uint8_t S_hash[SRP_HASH_LEN]; // SHA-512(S) - the pairing secret
 } srp_result_t;
 
 // Compute the SRP client values. salt and serverB come from M2. pin is the

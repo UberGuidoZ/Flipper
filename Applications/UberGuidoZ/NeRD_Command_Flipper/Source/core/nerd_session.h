@@ -1,4 +1,4 @@
-// nerd_session.h — the Pair-Setup (M1..M4) + BasicConfig + NeRDCommandEACS
+// nerd_session.h - the Pair-Setup (M1..M4) + BasicConfig + NeRDCommandEACS
 // state machine. Faithful port of RecoverySession.swift / RecoverySession.java.
 //
 // Device-independent: the transport (byte read/write over the already-open

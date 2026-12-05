@@ -1,4 +1,4 @@
-// nerd_opack.h — OPACK encoder + bounded recursive-descent parser.
+// nerd_opack.h - OPACK encoder + bounded recursive-descent parser.
 //
 // Faithful port of OpackSerializer.java / OpackParser.java (via the Swift
 // port). Maps are ordered. The parser reproduces the UID interning table

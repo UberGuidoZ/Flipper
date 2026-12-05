@@ -1,4 +1,4 @@
-// nerd_crypto.h — crypto primitives for the NeRD/EACS stack.
+// nerd_crypto.h - crypto primitives for the NeRD/EACS stack.
 //
 // Thin wrappers over mbedTLS so the rest of the core never touches mbedTLS
 // directly. The same adapter builds on a Linux host (mbedTLS 2.28), on the

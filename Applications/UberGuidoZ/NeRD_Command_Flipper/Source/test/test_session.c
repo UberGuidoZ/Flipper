@@ -1,8 +1,8 @@
-// test_session.c — drives nerd_session.c end-to-end against an in-process mock
+// test_session.c - drives nerd_session.c end-to-end against an in-process mock
 // "recovery device" that implements the server side (SRP M1..M4, then the
 // encrypted BasicConfig and the osrEventID EACS event). Exercises framing, TLV
 // extraction, the M4 verify path, HKDF key derivation, ChaCha stream I/O and
-// the terminal EACS success branch — all the plumbing the vector test doesn't.
+// the terminal EACS success branch - all the plumbing the vector test doesn't.
 
 #include <stdio.h>
 #include <stdlib.h>

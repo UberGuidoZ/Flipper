@@ -1,4 +1,4 @@
-// nerd_tlv8.h — Pair-Setup TLV8. Values > 255 bytes split into multiple
+// nerd_tlv8.h - Pair-Setup TLV8. Values > 255 bytes split into multiple
 // same-tag fragments on write; the reader re-joins fragments of a tag.
 #ifndef NERD_TLV8_H
 #define NERD_TLV8_H

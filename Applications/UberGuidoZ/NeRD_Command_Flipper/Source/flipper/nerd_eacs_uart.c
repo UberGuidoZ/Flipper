@@ -1,4 +1,4 @@
-// nerd_eacs_uart.c — UART link to the external BLE bridge module.
+// nerd_eacs_uart.c - UART link to the external BLE bridge module.
 //
 // Uses the firmware serial manager (furi_hal_serial_*). An async RX callback
 // copies incoming bytes into rx_stream; a worker thread runs them through the

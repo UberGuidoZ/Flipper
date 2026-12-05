@@ -1,4 +1,4 @@
-// test_vectors.c — replicates NeRDCommandEACS `--selftest` against the C core.
+// test_vectors.c - replicates NeRDCommandEACS `--selftest` against the C core.
 // SRP A/M1/M2/S_hash must match the original repo's vectors byte-for-byte.
 
 #include <stdio.h>

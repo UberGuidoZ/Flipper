@@ -1,4 +1,4 @@
-// nerd_crypto.c — mbedTLS-backed crypto for the NeRD/EACS stack.
+// nerd_crypto.c - mbedTLS-backed crypto for the NeRD/EACS stack.
 //
 // Builds against mbedTLS 2.28 (host / older Flipper) and 3.x (ESP-IDF). The
 // SHA-512 streaming API renamed its functions between those lines; everything

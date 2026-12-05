@@ -1,4 +1,4 @@
-// nerd_eacs_scenes.c — all scene handlers.
+// nerd_eacs_scenes.c - all scene handlers.
 #include "nerd_eacs.h"
 #include "nerd_eacs_scenes.h"
 

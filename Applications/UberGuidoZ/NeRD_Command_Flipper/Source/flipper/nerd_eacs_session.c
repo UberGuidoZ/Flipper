@@ -1,4 +1,4 @@
-// nerd_eacs_session.c — runs nerd_session_run() on a worker thread, bridging
+// nerd_eacs_session.c - runs nerd_session_run() on a worker thread, bridging
 // its transport/PIN/log callbacks to the UART link and the GUI.
 #include "nerd_eacs.h"
 

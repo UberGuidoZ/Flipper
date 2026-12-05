@@ -1,4 +1,4 @@
-// nerd_eacs.c — app lifecycle, view dispatcher wiring, entry point.
+// nerd_eacs.c - app lifecycle, view dispatcher wiring, entry point.
 #include "nerd_eacs.h"
 #include "nerd_eacs_scenes.h"
 

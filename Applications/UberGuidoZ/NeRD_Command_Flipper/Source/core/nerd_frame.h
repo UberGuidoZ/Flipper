@@ -1,4 +1,4 @@
-// nerd_frame.h — 4-byte frame header: type (1 byte) + 24-bit big-endian length.
+// nerd_frame.h - 4-byte frame header: type (1 byte) + 24-bit big-endian length.
 // Matches Android FrameIO / the Swift Frame.swift.
 #ifndef NERD_FRAME_H
 #define NERD_FRAME_H

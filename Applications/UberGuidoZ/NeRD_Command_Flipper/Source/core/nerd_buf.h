@@ -1,4 +1,4 @@
-// nerd_buf.h — tiny append-only byte buffer over caller-provided storage.
+// nerd_buf.h - tiny append-only byte buffer over caller-provided storage.
 // No heap. Every append is bounds-checked; on overflow the buffer latches an
 // error flag and further appends are no-ops, so a single check at the end
 // catches truncation.

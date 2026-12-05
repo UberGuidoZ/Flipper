@@ -1,4 +1,4 @@
-// nerd_bridge.c — ESP32 (NimBLE) reference BLE-L2CAP <-> UART bridge for the
+// nerd_bridge.c - ESP32 (NimBLE) reference BLE-L2CAP <-> UART bridge for the
 // Flipper NeRD EACS app.
 //
 // Role: dumb, transparent relay. It does the radio; the Flipper does all NeRD /
@@ -78,8 +78,8 @@ static void emit_status(const char* s) {
 
 // -------------------- recovery-advert matcher --------------------
 // Mirror of BLE.swift matchesRecovery(): within the Apple manufacturer data
-// (company id 0x4C 0x00 already stripped), walk TLVs — type, len, then len
-// content bytes — and match type==0x0F with content[1]==0x25.
+// (company id 0x4C 0x00 already stripped), walk TLVs - type, len, then len
+// content bytes - and match type==0x0F with content[1]==0x25.
 static bool matches_recovery(const uint8_t* d, int len) {
     int pos = 0;
     while(pos < len) {
