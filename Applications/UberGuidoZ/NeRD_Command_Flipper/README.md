@@ -2,7 +2,7 @@
 
 A Flipper Zero port of [`sophada/NeRDCommandEACS`](https://github.com/sophada/NeRDCommandEACS): the recovery-mode tool that pairs with an Apple device in recovery over BLE L2CAP (SRP-6a Pair-Setup with the on-screen 6-digit code), then issues the `NeRDCommandEACS` event to trigger **Erase All Content and Settings**.
 
-Check out further documentation: [UART Protocol](https://github.com/UberGuidoZ/Flipper/blob/main/Applications/UberGuidoZ/NeRD_Command_Flipper/Documentation/UART_PROTOCOL.md) and [GPIO Wiring](https://github.com/UberGuidoZ/Flipper/blob/main/Applications/UberGuidoZ/NeRD_Command_Flipper/Documentation/WIRING.md)
+Check out further documentation: [UART Protocol](https://github.com/UberGuidoZ/Flipper/blob/main/Applications/UberGuidoZ/NeRD_Command_Flipper/Documentation/UART_PROTOCOL.md), [GPIO Wiring](https://github.com/UberGuidoZ/Flipper/blob/main/Applications/UberGuidoZ/NeRD_Command_Flipper/Documentation/WIRING.md), and [ESP32-S3 Bridge Setup](https://github.com/UberGuidoZ/Flipper/blob/main/Applications/UberGuidoZ/NeRD_Command_Flipper/Documentation/WROOM_ESP32-S3.md)
 
 > ⚠️ **This erases the target device.** It only works against a device already
 > in recovery mode, and only with the 6-digit code that device displays on its
