@@ -11,16 +11,7 @@ App(
     "NeRDCommandEACS erase over an external BLE-L2CAP UART bridge. "
     "Requires the 6-digit code shown on the target. "
     "Ported from sophada/NeRDCommandEACS, great research!",
-    # All protocol/crypto is the portable core under ../core, compiled in here.
-    sources=[
-        "*.c",
-        "../core/nerd_crypto.c",
-        "../core/nerd_hex.c",
-        "../core/nerd_frame.c",
-        "../core/nerd_tlv8.c",
-        "../core/nerd_opack.c",
-        "../core/nerd_srp.c",
-        "../core/nerd_session.c",
-    ],
-    cincludes=["../core"],
+    # The portable core (../core) is pulled in via nerd_core_unity.c so the FAP
+    # build only sees sources inside this app directory.
+    sources=["*.c"],
 )

@@ -11,8 +11,8 @@
 #include <gui/modules/text_input.h>
 #include <gui/modules/widget.h>
 
-#include "nerd_bridge_proto.h"
-#include "nerd_session.h"
+#include "../core/nerd_bridge_proto.h"
+#include "../core/nerd_session.h"
 
 #define NERD_TAG "NeRDEACS"
 

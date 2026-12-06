@@ -1,0 +1,19 @@
+# ---- Flipper FAP build output (ufbt) + editor files ----
+# Not needed to build; regenerated every build. The prebuilt app in Release/
+# is intentionally kept and is NOT ignored.
+dist/
+.vscode/
+compile_commands.json
+*.fap.fast
+*.elf.map
+
+# ---- ESP-IDF bridge build output ----
+Source/bridge/build/
+Source/bridge/sdkconfig
+Source/bridge/sdkconfig.old
+Source/bridge/managed_components/
+Source/bridge/dependencies.lock
+
+# ---- host test binaries ----
+Source/test/test_vectors
+Source/test/test_session

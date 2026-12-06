@@ -106,7 +106,7 @@ void nerd_session_start(NerdApp* app) {
     }
 
     app->session_running = true;
-    app->session_thread = furi_thread_alloc_ex("NerdSession", 8192, nerd_session_worker, app);
+    app->session_thread = furi_thread_alloc_ex("NerdSession", 16384, nerd_session_worker, app);
     furi_thread_start(app->session_thread);
 }
 

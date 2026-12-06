@@ -111,6 +111,11 @@ It implements the full NBP contract and the NimBLE scan/connect/L2CAP flow. It's
 5. Stream up → `_bsCf` config check → `NeRDCommandEACS` → wait for device ack.
 6. Result screen.
 
+> **Expect a short pause after entering the code.** The SRP step runs three
+> 3072-bit modular exponentiations in software on the 64 MHz MCU, so pairing
+> takes a few seconds of "computing" before it continues. That is normal, not
+> a hang.
+
 ## Attribution
 
 Protocol, constants and message layout ported from `sophada/NeRDCommandEACS` (Swift), itself a port of the Android `stpEACS` app.
