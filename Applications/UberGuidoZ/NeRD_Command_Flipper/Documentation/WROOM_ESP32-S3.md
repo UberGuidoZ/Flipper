@@ -17,8 +17,9 @@ Both sides are 3.3V, so wire directly - no level shifter.
 | 18 (GND)         |   ---     | GND              |
 
 - UART is **115200 8N1**, no flow control.
-- Power and flash the S3 from its own USB connector. Its logs go over the native
-  USB-Serial-JTAG, so UART1 stays dedicated to the Flipper link.
+- Power, flash and view logs over the board's USB-UART port (one cable does all
+  three). The Flipper link is a separate UART (UART1 on GPIO16/17), so it never
+  conflicts with the console.
 - These pins match the defaults in `Source/bridge/main/nerd_bridge.c`
   (`BRIDGE_UART_RX 16`, `BRIDGE_UART_TX 17`).
 

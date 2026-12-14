@@ -43,7 +43,7 @@
 
 #define L2CAP_PSM NBP_L2CAP_PSM
 #define L2CAP_MTU 512
-#define L2CAP_SDU_BUF (L2CAP_MTU + 32)
+#define COC_BUF_COUNT (3 * MYNEWT_VAL(BLE_L2CAP_COC_MAX_NUM))
 
 static uint16_t s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
 static struct ble_l2cap_chan* s_chan = NULL;
@@ -52,8 +52,9 @@ static ble_addr_t s_target;
 static bool s_have_target = false;
 
 static uint8_t s_own_addr_type;
-static os_membuf_t s_sdu_mem[OS_MEMPOOL_SIZE(4, L2CAP_SDU_BUF)];
-static struct os_mempool s_sdu_pool;
+static os_membuf_t s_sdu_mem[OS_MEMPOOL_SIZE(COC_BUF_COUNT, L2CAP_MTU * 2)];
+static struct os_mempool s_sdu_mempool;
+static struct os_mbuf_pool s_sdu_mbuf_pool;
 
 // -------------------- UART TX (bridge -> Flipper) --------------------
 static SemaphoreHandle_t s_tx_lock;
@@ -170,7 +171,7 @@ static int l2cap_event(struct ble_l2cap_event* event, void* arg) {
             }
         }
         // hand a fresh SDU back and replenish credits
-        struct os_mbuf* next = os_mbuf_get_pkthdr(&s_sdu_pool, 0);
+        struct os_mbuf* next = os_mbuf_get_pkthdr(&s_sdu_mbuf_pool, 0);
         ble_l2cap_recv_ready(event->receive.chan, next);
         return 0;
     }
@@ -183,7 +184,7 @@ static int l2cap_event(struct ble_l2cap_event* event, void* arg) {
 }
 
 static void open_l2cap(void) {
-    struct os_mbuf* sdu = os_mbuf_get_pkthdr(&s_sdu_pool, 0);
+    struct os_mbuf* sdu = os_mbuf_get_pkthdr(&s_sdu_mbuf_pool, 0);
     int rc = ble_l2cap_connect(s_conn_handle, L2CAP_PSM, L2CAP_MTU, sdu, l2cap_event, NULL);
     if(rc != 0) {
         char m[48];
@@ -238,7 +239,6 @@ static void do_connect(const uint8_t* pl, int len) {
     s_target.type = pl[0];
     for(int i = 0; i < 6; i++) s_target.val[i] = pl[6 - i]; // back to little-endian
     s_have_target = true;
-    struct ble_gap_conn_params cp = {0};
     int rc = ble_gap_connect(s_own_addr_type, &s_target, 10000, NULL, bridge_gap_event, NULL);
     if(rc != 0) {
         char m[48];
@@ -249,7 +249,7 @@ static void do_connect(const uint8_t* pl, int len) {
 
 static void do_l2cap_tx(const uint8_t* pl, int len) {
     if(!s_chan || len <= 0) return;
-    struct os_mbuf* sdu = os_mbuf_get_pkthdr(&s_sdu_pool, 0);
+    struct os_mbuf* sdu = os_mbuf_get_pkthdr(&s_sdu_mbuf_pool, 0);
     if(!sdu) return;
     if(os_mbuf_append(sdu, pl, len) != 0) {
         os_mbuf_free_chain(sdu);
@@ -345,8 +345,10 @@ void app_main(void) {
 
     s_tx_lock = xSemaphoreCreateMutex();
 
-    int rc = os_mempool_init(&s_sdu_pool, 4, L2CAP_SDU_BUF, s_sdu_mem, "nerd_sdu");
+    int rc = os_mempool_init(&s_sdu_mempool, COC_BUF_COUNT, L2CAP_MTU, s_sdu_mem, "nerd_sdu");
     if(rc != 0) ESP_LOGE(TAG, "mempool init %d", rc);
+    rc = os_mbuf_pool_init(&s_sdu_mbuf_pool, &s_sdu_mempool, L2CAP_MTU, COC_BUF_COUNT);
+    if(rc != 0) ESP_LOGE(TAG, "mbuf pool init %d", rc);
 
     ESP_ERROR_CHECK(nimble_port_init());
     ble_hs_cfg.sync_cb = on_sync;

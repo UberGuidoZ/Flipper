@@ -12,6 +12,6 @@ CONFIG_BT_NIMBLE_L2CAP_COC_MAX_NUM=1
 # A larger ACL/MTU helps push whole frames with fewer segments.
 CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=512
 
-# Log over the USB/JTAG console, not the bridge UART.
-CONFIG_ESP_CONSOLE_UART_DEFAULT=n
-CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Console/logs on the default UART0 (the board's USB-UART bridge port), so one
+# cable carries both flashing and logs. The Flipper link is a separate UART
+# (UART1 on GPIO16/17), so there is no conflict with the console.
