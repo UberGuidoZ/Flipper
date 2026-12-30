@@ -1,6 +1,6 @@
 # Rabalux 550 lamp remote
 
-All 21 buttons of the Rabalux 550 remote, which comes with lamps such as the Rabalux Jocker 76023.
+All 21 buttons of the Rabalux 550 remote, which comes with the Rabalux Jocker 76023 lamp.
 
 Signals captured by: [orbman7](https://github.com/orbman7)
 
